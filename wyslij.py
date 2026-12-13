@@ -33,7 +33,7 @@ LICZBA_ZYCZEN = 5
 
 
 def wczytaj_env():
-    plik = TU / ".env"
+    plik = TU / "kartka.env"
     if plik.exists():
         for linia in plik.read_text(encoding="utf-8").splitlines():
             linia = linia.strip()
@@ -127,10 +127,24 @@ def main():
 
     if not user or not haslo:
         sys.exit("Ustaw SMTP_USER i SMTP_PASS w pliku .env")
-    print(f"Wysyłam {len(odbiorcy)} maili z {user} przez {host}…")
+    print(f"Wysyłam {len(odbiorcy)} maili z {user} przez {host}:{port}…")
     ok = 0
-    with smtplib.SMTP_SSL(host, port, context=ssl.create_default_context()) as s:
+    ctx = ssl.create_default_context()
+    try:
+        s = smtplib.SMTP_SSL(host, port, context=ctx, timeout=30) if port == 465 else smtplib.SMTP(host, port, timeout=30)
+        if port != 465:
+            s.starttls(context=ctx)
         s.login(user, haslo)
+    except (smtplib.SMTPAuthenticationError, smtplib.SMTPServerDisconnected) as e:
+        sys.exit(f"\nNie udało się zalogować do {host} jako {user}.\n"
+                 f"Sprawdź, czy:\n"
+                 f"  • SMTP_HOST pasuje do Twojej poczty (Gmail: smtp.gmail.com / 465, Outlook/Microsoft 365: smtp.office365.com / 587),\n"
+                 f"  • SMTP_PASS to hasło aplikacji (Gmail), a nie zwykłe hasło,\n"
+                 f"  • Twoja poczta pozwala na wysyłkę przez SMTP (konta uczelniane często to blokują).\n"
+                 f"Szczegóły: {e}")
+    except OSError as e:
+        sys.exit(f"\nNie mogę połączyć się z {host}:{port} – {e}")
+    with s:
         for o in odbiorcy:
             try:
                 s.send_message(zbuduj(o, url, od, user))
