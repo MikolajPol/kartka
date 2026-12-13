@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kartka świąteczna</title>
+<meta name="claude:search" content="Interaktywna kartka świąteczna: zimowa noc z padającym śniegiem, choinką z migającymi lampkami i domkami. Kartkę się otwiera, odtwarza kolędę Cicha noc, zmienia życzenia, wpisuje imię adresata, przełącza kolory lampek i wywołuje spadające gwiazdy. Wygląda jak animowana pocztówka bożonarodzeniowa.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--night:#0b1a3a;--deep:#06102a;--snow:#f4f8ff;--gold:#ffcf5a;--red:#e2384d;--pine:#1f6b4a;--ink:#f4f8ff;--mute:#b9c6e6}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow:hidden}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.script{font-family:"Great Vibes",cursive;font-weight:400;line-height:1.05}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#stage{position:fixed;inset:0;background:radial-gradient(120% 80% at 70% 10%,#1d3570 0%,var(--night) 45%,var(--deep) 100%);overflow:hidden}
+#scene{position:absolute;inset:0;width:100%;height:100%}
+#snow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.bulb{transition:fill .5s}
+.tw{animation:tw 1.6s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.35}to{opacity:1}}
+.starpulse{animation:sp 2.4s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes sp{50%{transform:scale(1.18) rotate(8deg);filter:drop-shadow(0 0 14px #ffcf5a)}}
+.win{animation:win 5s ease-in-out infinite alternate}
+@keyframes win{to{fill:#ffb347}}
+#tree{cursor:pointer}
+.smoke{animation:smoke 4s linear infinite;opacity:0}
+@keyframes smoke{0%{transform:translate(0,0) scale(.6);opacity:.5}100%{transform:translate(18px,-70px) scale(1.8);opacity:0}}
+.shoot{stroke:#fff;stroke-width:2;stroke-linecap:round;filter:drop-shadow(0 0 6px #fff)}
+</style>
+<div id="stage">
+<svg id="scene" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMax slice" aria-hidden="false" role="img" aria-label="Zimowa noc: choinka z lampkami, domki i padający śnieg">
+ <defs>
+  <radialGradient id="moonG"><stop offset="0" stop-color="#fffbe8"/><stop offset=".7" stop-color="#f6e7b4"/><stop offset="1" stop-color="#f6e7b4" stop-opacity="0"/></radialGradient>
+  <linearGradient id="hill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe9ff"/><stop offset="1" stop-color="#9fb4e0"/></linearGradient>
+  <linearGradient id="hill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c8d6f5"/></linearGradient>
+ </defs>
+ <g id="stars"></g>
+ <g id="shooting"></g>
+ <circle cx="960" cy="140" r="110" fill="url(#moonG)" opacity=".35"/>
+ <circle cx="960" cy="140" r="52" fill="#fdf6dc"/>
+ <circle cx="942" cy="128" r="9" fill="#efe2b8"/><circle cx="975" cy="158" r="6" fill="#efe2b8"/>
+ <path d="M0 560 Q 200 470 420 530 T 820 500 T 1200 520 V800 H0Z" fill="url(#hill1)" opacity=".75"/>
+ <!-- domki -->
+ <g id="houses">
+  <g transform="translate(120 470)">
+   <rect x="0" y="40" width="120" height="80" fill="#7a3b3b"/><path d="M-12 44 L60 -8 L132 44Z" fill="#f4f8ff"/>
+   <rect x="80" y="-2" width="16" height="30" fill="#5a2c2c"/>
+   <circle class="smoke" cx="88" cy="-8" r="8" fill="#dfe6f7"/><circle class="smoke" style="animation-delay:1.3s" cx="88" cy="-8" r="8" fill="#dfe6f7"/><circle class="smoke" style="animation-delay:2.6s" cx="88" cy="-8" r="8" fill="#dfe6f7"/>
+   <rect class="win" x="16" y="60" width="26" height="24" fill="#ffd77a"/><rect class="win" style="animation-delay:2s" x="78" y="60" width="26" height="24" fill="#ffd77a"/>
+   <rect x="47" y="80" width="24" height="40" fill="#3a1d1d"/>
+  </g>
+  <g transform="translate(300 495) scale(.8)">
+   <rect x="0" y="40" width="130" height="80" fill="#2f4f7a"/><path d="M-12 44 L65 -10 L142 44Z" fill="#f4f8ff"/>
+   <rect class="win" style="animation-delay:1s" x="20" y="62" width="28" height="26" fill="#ffd77a"/><rect class="win" style="animation-delay:3s" x="82" y="62" width="28" height="26" fill="#ffd77a"/>
+  </g>
+ </g>
+ <path d="M0 650 Q 300 560 600 620 T 1200 600 V800 H0Z" fill="url(#hill2)"/>
+ <!-- choinka -->
+ <g id="tree" tabindex="0" role="button" aria-label="Choinka – kliknij, aby zmienić kolory lampek">
+  <rect x="770" y="600" width="40" height="60" fill="#5b3a22"/>
+  <path d="M790 250 L900 420 L850 420 L940 530 L870 530 L980 640 L600 640 L710 530 L640 530 L730 420 L680 420Z" fill="var(--pine)"/>
+  <path d="M790 250 L900 420 L850 420 L940 530 L870 530 L980 640 L790 640Z" fill="#185a3d"/>
+  <path d="M700 430 Q790 470 880 420 M660 540 Q790 590 920 530 M630 630 Q790 600 960 638" stroke="#ffcf5a" stroke-width="4" fill="none" opacity=".8"/>
+  <g id="bulbs"></g>
+  <path class="starpulse" d="M790 200 l14 30 33 4 -24 22 7 33 -30 -17 -30 17 7 -33 -24 -22 33 -4z" fill="#ffcf5a"/>
+ </g>
+ <!-- prezenty -->
+ <g id="gifts" style="cursor:pointer">
+  <g transform="translate(640 600)"><rect width="70" height="56" fill="#e2384d"/><rect x="30" width="10" height="56" fill="#ffcf5a"/><rect y="20" width="70" height="10" fill="#ffcf5a"/></g>
+  <g transform="translate(900 615)"><rect width="56" height="42" fill="#3d7bd9"/><rect x="23" width="10" height="42" fill="#f4f8ff"/></g>
+  <g transform="translate(985 600)"><rect width="46" height="56" fill="#ffcf5a"/><rect x="18" width="10" height="56" fill="#e2384d"/></g>
+ </g>
+ <!-- bałwan -->
+ <g transform="translate(420 600)">
+  <circle cx="0" cy="40" r="42" fill="#fff"/><circle cx="0" cy="-18" r="30" fill="#fff"/><circle cx="0" cy="-62" r="21" fill="#fff"/>
+  <circle cx="-7" cy="-66" r="3" fill="#1b2240"/><circle cx="7" cy="-66" r="3" fill="#1b2240"/><path d="M0 -60 L20 -56 L0 -54Z" fill="#ff8a2a"/>
+  <path d="M-22 -44 Q0 -34 22 -44 L24 -36 Q0 -26 -24 -36Z" fill="#e2384d"/>
+  <rect x="-18" y="-100" width="36" height="22" fill="#1b2240"/><rect x="-26" y="-80" width="52" height="6" fill="#1b2240"/>
+  <circle cx="0" cy="-20" r="3" fill="#1b2240"/><circle cx="0" cy="-6" r="3" fill="#1b2240"/>
+ </g>
+</svg>
+<canvas id="snow"></canvas>
+</div>
+
+<style>
+#card{position:fixed;inset:0;display:grid;place-items:center;padding:16px;pointer-events:none}
+.panel{pointer-events:auto;width:min(560px,100%);background:rgba(8,20,52,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,207,90,.35);border-radius:22px;padding:28px clamp(18px,4vw,36px);box-shadow:0 30px 80px rgba(0,0,0,.45);text-align:center}
+#wish{align-self:start;margin-top:4vh;transition:opacity .6s,transform .6s}
+#wish.hidden{opacity:0;transform:translateY(-20px);pointer-events:none}
+#wish h1{font-size:clamp(44px,8vw,64px);margin:0;color:var(--gold);text-shadow:0 2px 18px rgba(255,207,90,.4)}
+#to{margin:4px 0 6px;color:var(--mute);font-weight:600}
+#text{font-size:17px;min-height:5.2em;margin:8px 0 4px;transition:opacity .4s}
+#from{font-family:"Great Vibes",cursive;font-size:28px;color:var(--gold);margin:6px 0 0}
+</style>
+<div id="card">
+ <section id="wish" class="panel hidden" aria-live="polite">
+  <h1 class="script">Wesołych Świąt!</h1>
+  <p id="to">Dla Ciebie</p>
+  <p id="text"></p>
+  <p id="from">– Mikołaj</p>
+ </section>
+</div>
+
+<style>
+#cover{position:fixed;inset:0;display:grid;place-items:center;padding:16px;perspective:1400px;z-index:5}
+#front{width:min(420px,92vw);aspect-ratio:3/4;border-radius:20px;background:linear-gradient(160deg,#c62a3f,#8e1528);box-shadow:0 30px 90px rgba(0,0,0,.55);display:grid;place-items:center;text-align:center;padding:28px;transform-origin:left center;transition:transform 1.2s cubic-bezier(.6,.1,.2,1),opacity 1.2s;position:relative;overflow:hidden}
+#front::before{content:"";position:absolute;inset:14px;pointer-events:none;border:2px dashed rgba(255,207,90,.7);border-radius:12px}
+#front>div{position:relative}
+#front svg{width:46%;margin:0 auto 6px}
+#front h2{font-size:clamp(46px,10vw,60px);margin:0;color:#fff4d6}
+#front p{margin:6px 0 20px;color:#ffe3e8}
+#open{background:var(--gold);color:#3a1a05;border:0;border-radius:999px;padding:12px 26px;min-height:48px;font-weight:800;cursor:pointer;box-shadow:0 6px 0 #c2901f;transition:transform .15s}
+#open:hover{transform:translateY(-2px)}#open:active{transform:translateY(3px);box-shadow:0 2px 0 #c2901f}
+#cover.opened{pointer-events:none}
+#cover.opened #front{transform:rotateY(-110deg);opacity:0}
+.tag{display:inline-block;font-size:13px;color:#ffe3e8;opacity:.85;margin-top:14px}
+</style>
+<div id="cover">
+ <div id="front">
+  <div>
+   <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 8 L62 34 L90 36 L68 54 L76 82 L50 66 L24 82 L32 54 L10 36 L38 34Z" fill="#ffcf5a"/></svg>
+   <h2 class="script">Wesołych Świąt</h2>
+   <p>Masz kartkę! Otwórz, gdy będziesz gotów.</p>
+   <button id="open">Otwórz kartkę</button>
+   <div class="tag">Najlepiej z dźwiękiem 🔊</div>
+  </div>
+ </div>
+</div>
+
+<style>
+#bar{position:fixed;left:50%;bottom:16px;transform:translate(-50%,140%);display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;width:min(760px,calc(100% - 24px));background:rgba(6,16,42,.82);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:10px;transition:transform .8s .6s;z-index:4}
+#bar.show{transform:translate(-50%,0)}
+#bar button{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);cursor:pointer;font-weight:600}
+#bar button:hover{background:rgba(255,255,255,.14)}
+#bar button[aria-pressed=true]{background:var(--gold);color:#3a1a05;border-color:var(--gold)}
+#bar label{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute)}
+#bar input[type=text]{width:9em;min-height:44px;font-size:16px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);padding:0 10px}
+#bar input[type=range]{width:90px;accent-color:var(--gold)}
+#hint{position:fixed;top:12px;left:50%;transform:translateX(-50%);font-size:13px;color:var(--mute);background:rgba(6,16,42,.6);padding:6px 12px;border-radius:999px;opacity:0;transition:opacity .6s;pointer-events:none;white-space:nowrap}
+#hint.show{opacity:1}
+@media(max-width:600px){#wish{margin-top:8px}#text{font-size:16px;min-height:6.5em}#bar{bottom:8px}#bar label span{display:none}}
+</style>
+<div id="bar" role="toolbar" aria-label="Sterowanie kartką">
+ <button id="music" aria-pressed="false">♪ Muzyka</button>
+ <button id="next">Inne życzenia</button>
+ <button id="lights">Kolor lampek</button>
+ <label for="name"><span>Dla:</span><input id="name" type="text" placeholder="imię adresata" maxlength="24" autocomplete="off"></label>
+ <label for="flakes"><span>Śnieg</span><input id="flakes" type="range" min="0" max="400" value="160"></label>
+</div>
+
+ </form>
+</div>
+<div id="hint">Kliknij niebo – spadnie gwiazda. Kliknij choinkę lub prezenty!</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const NS='http://www.w3.org/2000/svg';
+
+/* gwiazdy na niebie */
+const starsG=$('#stars');
+starsG.innerHTML=Array.from({length:90},()=>{
+ const x=Math.random()*1200,y=Math.random()*430,r=Math.random()*1.6+.4,d=(Math.random()*3).toFixed(2);
+ return `<circle class="tw" style="animation-delay:${d}s" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="#fff"/>`;
+}).join('');
+
+/* lampki choinki */
+const palettes=[['#ff4d5e','#ffcf5a','#57c7ff','#9dff7a','#ff8af0'],['#ffcf5a','#fff2b3','#ffb347'],['#57c7ff','#c9f0ff','#ffffff'],['#ff4d5e','#ffffff']];
+let pal=0;
+const bulbPos=[];
+[[430,700,880,470],[540,660,920,580],[630,630,960,638]].forEach(([y,x1,x2])=>{
+ for(let i=0;i<=8;i++){const t=i/8,x=x1+(x2-x1)*t;const yy=y+Math.sin(t*Math.PI)*(y===630?-25:35)-(y===430?10:0);bulbPos.push([x,yy])}
+});
+const bulbsG=$('#bulbs');
+bulbsG.innerHTML=bulbPos.map(([x,y],i)=>`<circle class="bulb tw" style="animation-delay:${(i%5)*.3}s" cx="${x.toFixed(1)}" cy="${(y-4).toFixed(1)}" r="7"/>`).join('');
+function paint(){const p=palettes[pal];bulbsG.querySelectorAll('circle').forEach((c,i)=>{c.style.fill=p[i%p.length];c.style.filter=`drop-shadow(0 0 6px ${p[i%p.length]})`})}
+paint();
+function nextLights(){pal=(pal+1)%palettes.length;paint();chime(880)}
+$('#tree').addEventListener('click',e=>{e.stopPropagation();nextLights()});
+$('#tree').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();nextLights()}});
+$('#lights').addEventListener('click',nextLights);
+
+/* prezenty podskakują */
+$('#gifts').addEventListener('click',e=>{
+ e.stopPropagation();
+ const g=e.target.closest('#gifts > g');if(!g||!g.animate)return;
+ g.animate([{transform:g.getAttribute('transform')},{transform:g.getAttribute('transform')+' translate(0 -40)'},{transform:g.getAttribute('transform')}],{duration:500,easing:'ease-out'});
+ chime(660);
+});
+
+/* spadająca gwiazda po kliknięciu nieba */
+const svg=$('#scene');
+svg.addEventListener('click',e=>{
+ const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;
+ const p=pt.matrixTransform(svg.getScreenCTM().inverse());
+ if(p.y>480)return;
+ const l=document.createElementNS(NS,'line');
+ l.setAttribute('class','shoot');l.setAttribute('x1',p.x);l.setAttribute('y1',p.y);l.setAttribute('x2',p.x);l.setAttribute('y2',p.y);
+ $('#shooting').appendChild(l);
+ const t0=performance.now();
+ (function step(t){const k=Math.min((t-t0)/900,1);
+  l.setAttribute('x1',p.x-160*k);l.setAttribute('y1',p.y+90*k);
+  l.setAttribute('x2',p.x-160*Math.max(k-.25,0));l.setAttribute('y2',p.y+90*Math.max(k-.25,0));
+  l.style.opacity=1-k*.8;
+  k<1?requestAnimationFrame(step):l.remove()})(t0);
+ chime(1320);
+});
+
+/* śnieg */
+const cv=$('#snow'),cx=cv.getContext('2d');
+let W,H,flakes=[],target=160;
+function size(){const r=devicePixelRatio||1;W=cv.width=innerWidth*r;H=cv.height=innerHeight*r}
+size();addEventListener('resize',size);
+const mk=top=>({x:Math.random()*W,y:top?-10:Math.random()*H,r:(Math.random()*2.6+.8)*(devicePixelRatio||1),s:Math.random()*.8+.4,w:Math.random()*6.28});
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function frame(){
+ while(flakes.length<target)flakes.push(mk(flakes.length>20));
+ if(flakes.length>target)flakes.length=target;
+ cx.clearRect(0,0,W,H);cx.fillStyle='rgba(255,255,255,.9)';
+ for(const f of flakes){
+  if(!reduced){f.y+=f.s*(devicePixelRatio||1);f.w+=.02;f.x+=Math.sin(f.w)*.5}
+  if(f.y>H+5){Object.assign(f,mk(true))}
+  cx.beginPath();cx.arc(f.x,f.y,f.r,0,6.283);cx.fill();
+ }
+ requestAnimationFrame(frame);
+}
+frame();
+$('#flakes').addEventListener('input',e=>target=+e.target.value);
+
+/* życzenia */
+const wishes=[
+ 'Niech te Święta Bożego Narodzenia będą pełne ciepła, spokoju i rodzinnej atmosfery, a Nowy Rok przyniesie zdrowie, radość i spełnienie marzeń.',
+ 'Zdrowych, pogodnych Świąt, smacznych pierogów, białego śniegu za oknem i mnóstwa prezentów pod choinką!',
+ 'Niech blask wigilijnej gwiazdy rozświetla każdy dzień nadchodzącego roku, a w sercu zawsze będzie miejsce na uśmiech.',
+ 'Spokojnych Świąt bez deadline’ów, zdanej sesji bez stresu i Nowego Roku, w którym wszystko działa za pierwszym razem.',
+ 'Ciepła przy wigilijnym stole, śmiechu przy opłatku i odpoczynku, na który zasługujesz. Wesołych Świąt i szczęśliwego Nowego Roku!'
+];
+let wi=0;
+const text=$('#text');
+function showWish(){text.style.opacity=0;setTimeout(()=>{text.textContent=wishes[wi];text.style.opacity=1},300)}
+text.textContent=wishes[0];
+$('#next').addEventListener('click',()=>{wi=(wi+1)%wishes.length;showWish()});
+const to=$('#to');
+$('#name').addEventListener('input',e=>{const v=e.target.value.trim();to.textContent=v?`Dla: ${v}`:'Dla Ciebie'});
+
+/* muzyka – "Cicha noc" (F. X. Gruber, 1818) syntezowana w Web Audio */
+let ac=null,master=null,playing=false,timer=null,nextT=0,idx=0;
+const N={C4:261.63,D4:293.66,E4:329.63,F4:349.23,G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46};
+const mel=[['G4',3],['A4',1],['G4',2],['E4',6],['G4',3],['A4',1],['G4',2],['E4',6],['D5',4],['D5',2],['B4',6],['C5',4],['C5',2],['G4',6],
+ ['A4',4],['A4',2],['C5',3],['B4',1],['A4',2],['G4',3],['A4',1],['G4',2],['E4',6],['A4',4],['A4',2],['C5',3],['B4',1],['A4',2],['G4',3],['A4',1],['G4',2],['E4',6],
+ ['D5',4],['D5',2],['F5',3],['D5',1],['B4',2],['C5',6],['E5',6],['C5',3],['G4',1],['E4',2],['G4',3],['F4',1],['D4',2],['C4',12]];
+const bass={0:'C',12:'C',24:'G',36:'C',48:'F',60:'C',72:'F',84:'C',96:'G',108:'C',120:'C',126:'G',132:'C'};
+const BF={C:130.81,F:174.61,G:196};
+const EIGHTH=.3;
+let beat=0;
+function ensureAC(){if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.5;
+ const d=ac.createDelay();d.delayTime.value=.28;const fb=ac.createGain();fb.gain.value=.25;d.connect(fb);fb.connect(d);master.connect(d);d.connect(ac.destination);master.connect(ac.destination)}}
+function bell(f,t,dur,vol=.35){
+ [[1,1],[2,.35],[3.01,.12]].forEach(([m,a])=>{
+  const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f*m;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol*a,t+.01);g.gain.exponentialRampToValueAtTime(.0005,t+Math.max(dur,.6)*1.4);
+  o.connect(g);g.connect(master);o.start(t);o.stop(t+dur*1.5+.8)});
+}
+function pad(f,t,dur){const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.15);g.gain.linearRampToValueAtTime(0,t+dur);o.connect(g);g.connect(master);o.start(t);o.stop(t+dur+.1)}
+function sched(){
+ while(nextT<ac.currentTime+.5){
+  const [n,len]=mel[idx];
+  if(bass[beat]){pad(BF[bass[beat]],nextT,EIGHTH*6);pad(BF[bass[beat]]*1.5,nextT,EIGHTH*6)}
+  bell(N[n],nextT,len*EIGHTH);
+  nextT+=len*EIGHTH;beat+=len;idx++;
+  if(idx>=mel.length){idx=0;beat=0;nextT+=EIGHTH*6}
+ }
+}
+function play(){ensureAC();ac.resume&&ac.resume();if(playing)return;playing=true;nextT=ac.currentTime+.1;timer=setInterval(sched,100);sched();$('#music').setAttribute('aria-pressed','true');$('#music').textContent='❚❚ Pauza'}
+function stop(){playing=false;clearInterval(timer);if(ac)ac.suspend();$('#music').setAttribute('aria-pressed','false');$('#music').textContent='♪ Muzyka'}
+$('#music').addEventListener('click',()=>{if(playing)stop();else{if(ac&&ac.state==='suspended'){ac.resume();playing=true;timer=setInterval(sched,100);nextT=Math.max(nextT,ac.currentTime+.1);$('#music').setAttribute('aria-pressed','true');$('#music').textContent='❚❚ Pauza'}else play()}});
+function chime(f){if(!ac||ac.state!=='running')return;bell(f,ac.currentTime,.4,.12);bell(f*1.5,ac.currentTime+.08,.4,.08)}
+
+/* personalizacja z linku: ?imie=Łukasz&wolacz=Łukaszu&p=m&od=Mikołaj&z=2 */
+const fromEl=$('#from');
+const q=new URLSearchParams(location.search);
+const imie=(q.get('imie')||'').trim().slice(0,30),wol=(q.get('wolacz')||'').trim().slice(0,30)||imie;
+const kobieta=(q.get('p')||'').toLowerCase().startsWith('k'),od=(q.get('od')||'').trim().slice(0,30);
+const z=parseInt(q.get('z'),10);
+if(od)fromEl.textContent='– '+od;
+if(wishes[z]){wi=z;text.textContent=wishes[wi]}
+if(imie){
+ to.textContent=(kobieta?'Droga ':'Drogi ')+wol+'!';
+ $('#name').value=imie;
+ $('#front p').textContent=`${imie}, ${kobieta?'dostałaś':'dostałeś'} kartkę! Otwórz, gdy ${kobieta?'będziesz gotowa':'będziesz gotowy'}.`;
+}
+/* otwieranie kartki */
+$('#open').addEventListener('click',()=>{
+ $('#cover').classList.add('opened');
+ setTimeout(()=>{$('#cover').style.display='none'},1300);
+ $('#wish').classList.remove('hidden');$('#bar').classList.add('show');
+ const h=$('#hint');setTimeout(()=>h.classList.add('show'),1500);setTimeout(()=>h.classList.remove('show'),7500);
+ try{play()}catch(e){}
+});
+}
+</script>
+</body>
+</html>
